@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>特征根法 · 交互式教学动画</title>
+  <link rel="stylesheet" href="katex/katex.min.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-blob blob-a"></span>
+    <span class="ambient-blob blob-b"></span>
+    <span class="ambient-blob blob-c"></span>
+    <span class="ambient-grid"></span>
+  </div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollBar"></span></div>
+
+  <header class="topbar" id="topbar">
+    <a class="brand" href="#top" aria-label="回到开头">
+      <span class="brand-mark">αβ</span>
+      <span class="brand-text">特征根法</span>
+    </a>
+    <nav class="main-nav" aria-label="页面导航">
+      <a href="#derive">拆解</a>
+      <a href="#formula">公式</a>
+      <a href="#lab">实验台</a>
+      <a href="#quiz">检验</a>
+    </nav>
+    <span class="mode-chip"><span class="live-dot"><span></span></span>可交互 · 静音</span>
+  </header>
+
+  <main>
+    <section class="hero section" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow hero-eyebrow reveal">高中数学 · 数列 · 交互探究</p>
+          <h1 class="hero-title reveal">把递推，<br><span class="hl-a">拆成</span>两支<span class="hl-b">等比数列</span></h1>
+          <p class="hero-lede reveal">特征根法不是背下来的公式。它来自一次有目的的拆分：先让二阶递推降成等比，再让两束等比数列叠加出原数列。</p>
+
+          <div class="recurrence-card reveal">
+            <div class="recurrence-label"><span>研究对象</span><span class="small-pill">二阶线性递推</span></div>
+            <div class="recurrence-math">\(a_{n+2}=p\,a_{n+1}+q\,a_n\)</div>
+            <div class="recurrence-foot">本页统一采用这种形式，对应特征方程 \(x^2-px-q=0\)。</div>
+          </div>
+
+          <div class="hero-actions reveal">
+            <a class="btn btn-primary" href="#derive">开始拆解 <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#lab">直接动手</a>
+          </div>
+
+          <div class="hero-meta reveal" aria-label="方法特点">
+            <span><i class="meta-dot dot-a"></i>先构造，再套用</span>
+            <span><i class="meta-dot dot-b"></i>两根决定通项形式</span>
+            <span><i class="meta-dot dot-gold"></i>边界情形会提醒</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="glyph glyph-a" aria-hidden="true">α</div>
+          <div class="glyph glyph-b" aria-hidden="true">β</div>
+          <div class="glyph glyph-delta" aria-hidden="true">Δ</div>
+          <div class="glyph glyph-n" aria-hidden="true">n</div>
+          <div class="glyph glyph-x" aria-hidden="true">x²</div>
+
+          <div class="viz-card">
+            <div class="viz-head">
+              <span>把一条递推，拆成两条路</span>
+              <span class="viz-pulse" aria-hidden="true"></span>
+            </div>
+            <div class="viz-node primary">
+              <span class="node-label">原递推</span>
+              <span class="node-math">\(a_{n+2}=p\,a_{n+1}+q\,a_n\)</span>
+            </div>
+            <div class="viz-arrow" aria-hidden="true"></div>
+            <div class="viz-node">
+              <span class="node-label">特征方程</span>
+              <span class="node-math">\(x^2-px-q=0\)</span>
+            </div>
+            <div class="viz-branches">
+              <div class="viz-branch branch-a">
+                <span class="branch-tag">根 α</span>
+                <span class="branch-math">\(\alpha^{n-1}\)</span>
+              </div>
+              <div class="viz-branch branch-b">
+                <span class="branch-tag">根 β</span>
+                <span class="branch-math">\(\beta^{n-1}\)</span>
+              </div>
+            </div>
+            <div class="viz-arrow" aria-hidden="true"></div>
+            <div class="viz-node sum">
+              <span class="node-label">一般项</span>
+              <span class="node-math">\(a_n=C\alpha^{n-1}+D\beta^{n-1}\)</span>
+            </div>
+            <div class="viz-foot">两根相等时，第二支换成 \(n\,r^{n-1}\)。</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-scroll-cue" aria-hidden="true"><span></span>向下看为什么</div>
+    </section>
+
+    <section class="section derive-section" id="derive">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">01 / 拆解</p>
+          <h2>特征方程，是“拆”出来的</h2>
+          <p class="section-lede">我们不急着背公式。先找一个拆分，让二阶递推变成等比数列；方程会自己出现。</p>
+        </div>
+
+        <div class="derive-shell reveal">
+          <div class="derive-top">
+            <div class="derive-title">
+              <span class="mini-tag">构造</span>
+              <h3>一次有目的的拆分</h3>
+            </div>
+            <div class="derive-controls">
+              <button class="nav-btn" id="derivePrev" type="button" aria-label="上一步">←</button>
+              <div class="step-dots" id="stepDots" aria-label="推导步骤"></div>
+              <button class="nav-btn" id="deriveNext" type="button" aria-label="下一步">→</button>
+              <button class="auto-btn" id="deriveAuto" type="button" aria-pressed="false">
+                <span class="auto-icon" aria-hidden="true"></span><span id="autoLabel">自动演示</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="derive-body" id="deriveBody">
+            <div class="step-copy">
+              <div class="step-count" id="stepCount">01 / 10</div>
+              <h3 id="stepTitle">目标：把二阶递推拆开</h3>
+              <div class="step-desc" id="stepDesc"></div>
+              <div class="step-hint" id="stepHint"></div>
+            </div>
+            <div class="step-equations" id="stepFormulas" aria-live="polite"></div>
+          </div>
+
+          <div class="derive-progress" aria-hidden="true"><span id="deriveBar"></span></div>
+          <div class="derive-foot">
+            <span>提示：键盘 <kbd>←</kbd> <kbd>→</kbd> 也可以翻步</span>
+            <span id="deriveStatus" class="derive-status">从主动构造开始</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section formula-section" id="formula">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">02 / 结果</p>
+          <h2>两根，决定两种通项</h2>
+          <p class="section-lede">根不相等，两支等比数列直接叠加；根相等，独立解少一支，自然出现一个 \(n\)。</p>
+        </div>
+
+        <div class="formula-grid">
+          <article class="case-card case-card-a reveal">
+            <div class="case-card-head">
+              <div>
+                <p class="case-kicker">情形 A</p>
+                <h3>两根不等</h3>
+              </div>
+              <span class="case-condition">\(\alpha\neq\beta\)</span>
+            </div>
+            <div class="case-formula">\(a_n=C\alpha^{n-1}+D\beta^{n-1}\)</div>
+            <div class="case-body">
+              <p>由前两项定常数：</p>
+              <div class="case-equation">\(C+D=a_1,\qquad C\alpha+D\beta=a_2\)</div>
+              <p class="case-small">两根的差 \(\alpha-\beta\neq0\)，所以这组方程有唯一解。</p>
+            </div>
+            <div class="case-stamp">两支独立等比解</div>
+          </article>
+
+          <article class="case-card case-card-b reveal">
+            <div class="case-card-head">
+              <div>
+                <p class="case-kicker">情形 B</p>
+                <h3>两根相等</h3>
+              </div>
+              <span class="case-condition">\(\alpha=\beta=r\)</span>
+            </div>
+            <div class="case-formula">\(a_n=(A+Bn)\,r^{n-1}\)</div>
+            <div class="case-body">
+              <p>前两项定常数：</p>
+              <div class="case-equation">\(A+B=a_1,\qquad (A+2B)r=a_2\)</div>
+              <p class="case-small">这里要求 \(r\neq0\)。换成 \(b_n=a_n/r^{n-1}\)，会看到 \(b_n\) 是等差数列。</p>
+            </div>
+            <div class="case-stamp stamp-green">多出来的 n 有来历</div>
+          </article>
+        </div>
+
+        <div class="method-strip reveal" aria-label="方法四步">
+          <div class="method-step">
+            <span class="method-no">01</span>
+            <h4>写特征方程</h4>
+            <p>\(x^2-px-q=0\)</p>
+          </div>
+          <div class="method-line" aria-hidden="true"></div>
+          <div class="method-step">
+            <span class="method-no">02</span>
+            <h4>判断判别式</h4>
+            <p>\(\Delta=p^2+4q\)</p>
+          </div>
+          <div class="method-line" aria-hidden="true"></div>
+          <div class="method-step">
+            <span class="method-no">03</span>
+            <h4>按根设通项</h4>
+            <p>不等 / 相等</p>
+          </div>
+          <div class="method-line" aria-hidden="true"></div>
+          <div class="method-step">
+            <span class="method-no">04</span>
+            <h4>用前两项定常数</h4>
+            <p>\(a_1,\ a_2\)</p>
+          </div>
+        </div>
+
+        <div class="premise-note reveal">
+          <span class="premise-icon" aria-hidden="true">!</span>
+          <div>
+            <strong>适用前提</strong>
+            <p>这里的两条通项，前提是 \(q\neq0\) 且特征方程有实根。\(q=0\)、\(\Delta&lt;0\) 的边界情形，实验台会直接给出提醒。</p>
+          </div>
+          <a href="#lab" class="text-link">去实验台看边界 →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section lab-section" id="lab">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">03 / 实验台</p>
+          <h2>自己拉一拉 <span class="math-inline">\(p\)</span>、<span class="math-inline">\(q\)</span></h2>
+          <p class="section-lede">改变递推系数，看抛物线、特征根和数列一起变化。再改前两项，观察同一个通项如何钉住整个数列。</p>
+        </div>
+
+        <div class="lab-shell reveal">
+          <aside class="lab-controls" aria-label="参数控制">
+            <div class="control-title">
+              <span>参数</span>
+              <span class="control-sub">拖动或输入</span>
+            </div>
+
+            <div class="presets" id="presets" aria-label="示例预设">
+              <button type="button" class="preset active" data-preset="example" data-p="5" data-q="-6" data-a1="2" data-a2="5">原题</button>
+              <button type="button" class="preset" data-preset="repeated" data-p="4" data-q="-4" data-a1="1" data-a2="4">重根</button>
+              <button type="button" class="preset" data-preset="deg" data-p="2" data-q="0" data-a1="1" data-a2="3">q=0</button>
+              <button type="button" class="preset" data-preset="fib" data-p="1" data-q="1" data-a1="1" data-a2="1">斐波那契</button>
+              <button type="button" class="preset" data-preset="complex" data-p="1" data-q="-1" data-a1="1" data-a2="1">无实根</button>
+            </div>
+
+            <div class="control-row">
+              <label for="pRange">p <output id="pOut">5</output></label>
+              <input id="pRange" type="range" min="-6" max="8" step="1" value="5">
+            </div>
+            <div class="control-row">
+              <label for="qRange">q <output id="qOut">−6</output></label>
+              <input id="qRange" type="range" min="-8" max="6" step="1" value="-6">
+            </div>
+
+            <div class="initial-grid">
+              <label for="a1Input"><span>首项</span><span class="input-wrap">a<sub>1</sub> <input id="a1Input" type="number" min="-20" max="20" step="1" value="2"></span></label>
+              <label for="a2Input"><span>第二项</span><span class="input-wrap">a<sub>2</sub> <input id="a2Input" type="number" min="-20" max="20" step="1" value="5"></span></label>
+            </div>
+
+            <div class="control-note">
+              <span class="control-note-dot"></span>
+              改变 \(p,q\) 不会改变前两项；改变 \(a_1,a_2\) 会重新钉住整条数列。
+            </div>
+          </aside>
+
+          <div class="lab-visual" aria-label="特征方程图像">
+            <div class="panel-head">
+              <div>
+                <span class="panel-kicker">特征方程</span>
+                <div class="panel-title" id="quadEquation"></div>
+              </div>
+              <span class="delta-badge" id="deltaBadge"></span>
+            </div>
+            <div class="parabola-wrap">
+              <svg id="parabolaSvg" viewBox="0 0 440 300" role="img" aria-label="二次函数图像与横轴交点"></svg>
+            </div>
+            <div class="parabola-caption"><span class="caption-swatch"></span>抛物线与横轴的交点，就是特征根</div>
+          </div>
+
+          <div class="lab-results" aria-label="计算结果">
+            <div class="panel-head">
+              <div>
+                <span class="panel-kicker">当前情形</span>
+                <div class="case-badge" id="caseBadge"></div>
+              </div>
+              <span class="root-count" id="rootCount"></span>
+            </div>
+
+            <div class="result-block">
+              <div class="result-label">特征根</div>
+              <div class="result-math" id="rootsOutput"></div>
+            </div>
+
+            <div class="result-block">
+              <div class="result-label">通项</div>
+              <div class="result-math result-term" id="generalTerm"></div>
+              <div class="constants-line" id="constantsLine"></div>
+            </div>
+
+            <div class="verify" id="verify"></div>
+            <div class="case-note" id="caseNote"></div>
+          </div>
+
+          <div class="lab-bottom">
+            <div class="lab-bottom-head">
+              <div>
+                <span class="panel-kicker">数列</span>
+                <h4>由递推生成的前 10 项</h4>
+              </div>
+              <span class="live-dot"><span></span>实时</span>
+            </div>
+            <div class="sequence-row" id="sequenceRow"></div>
+          </div>
+
+          <div class="lab-bottom lab-decomp" id="decompSection">
+            <div class="lab-bottom-head">
+              <div>
+                <span class="panel-kicker">两支等比数列</span>
+                <h4>把通项拆开看</h4>
+              </div>
+              <span class="live-dot"><span></span>逐项相加 = a<sub>n</sub></span>
+            </div>
+            <div class="decomp-table" id="decompTable"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section quiz-section" id="quiz">
+      <div class="container">
+        <div class="section-head reveal">
+          <p class="eyebrow">04 / 检验</p>
+          <h2>三步，真的会用了吗？</h2>
+          <p class="section-lede">先选最合适的通项“骨架”。选完会解释，为什么不是别的。</p>
+        </div>
+        <div class="quiz-shell reveal">
+          <div class="quiz-list" id="quizList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>特征根法</strong>
+        <span class="footer-sep">/</span>
+        <span>交互式教学动画</span>
+      </div>
+      <p>适用于 \(a_{n+2}=p\,a_{n+1}+q\,a_n\)，特征方程 \(x^2-px-q=0\)。全页离线运行，无音效。</p>
+    </div>
+  </footer>
+
+  <script src="katex/katex.min.js"></script>
+  <script src="katex/auto-render.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
